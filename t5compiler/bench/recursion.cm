@@ -1,0 +1,18 @@
+/* BENCHMARK 3 — call-heavy (recursion)
+ * Naive Fibonacci: fib(20) makes 21,891 calls.
+ * Expected output: 6765
+ *
+ * The base case is written as a while-guard because `if` is a Topic 5
+ * feature not yet implemented in this compiler:
+ *     while (n > 1) { return ...; }   behaves exactly like   if (n > 1) return ...;
+ * since the body returns before the loop can test the condition again. */
+int fib(int n) {
+    while (n > 1) {
+        return fib(n - 1) + fib(n - 2);
+    }
+    return n;
+}
+int main() {
+    print(fib(20));
+    return 0;
+}

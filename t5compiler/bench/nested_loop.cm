@@ -1,0 +1,20 @@
+/* BENCHMARK 2 — hot nested loop
+ * A 120 x 120 doubly nested loop over a 120-element array: 14,400 inner
+ * iterations, each doing an array load, a multiply and two adds.
+ * Expected output: 7140  50979600
+ */
+int main() {
+    int a[120];
+    int i; int j; int s; int t;
+    t = 0;
+    for (i = 0; i < 120; i = i + 1) { a[i] = i; t = t + i; }
+    print(t);                       /* 0 + 1 + ... + 119 = 7140 */
+    s = 0;
+    for (i = 0; i < 120; i = i + 1) {
+        for (j = 0; j < 120; j = j + 1) {
+            s = s + a[j] * i + 0;   /* "+ 0" gives the optimizer something to remove */
+        }
+    }
+    print(s);                       /* (sum i)(sum j) = 7140 * 7140 = 50979600 */
+    return 0;
+}

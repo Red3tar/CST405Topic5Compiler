@@ -1,0 +1,9 @@
+/* EXPECT: SEMANTIC ERROR - undeclared variable 'y' inside an if condition,
+ *         and undeclared 'z' inside the nested else branch. */
+int main() {
+    int x;
+    x = 1;
+    if (x > 0 && y < 5) { print(1); }
+    if (x > 0) { if (x > 2) { print(2); } else { z = 3; } }
+    return 0;
+}

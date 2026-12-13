@@ -1,0 +1,6 @@
+/* EXPECT: SEMANTIC ERROR - division by the constant 0 inside a condition. */
+int main() {
+    int x; x = 8;
+    if (x / 0 > 1) { print(1); }
+    return 0;
+}

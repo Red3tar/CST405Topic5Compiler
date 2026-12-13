@@ -1,0 +1,22 @@
+/* Expected output: 1  5  0  3  1  0  1  7
+ * Regression test for && / || on values only known at RUN time
+ * (function parameters), which the optimizer cannot fold away.
+ *   - the .s must contain real `and` / `or` instructions (no "(null)")
+ *   - a variable used in && / || must keep its value afterwards */
+int both(int a, int b) { return a && b; }
+int either(int a, int b) { return a || b; }
+int check(int x, int y) {
+    print(x && y);      /* 5 && 3  -> 1                           */
+    print(x);           /* x must still be 5, not normalized to 1 */
+    print(x && 0);      /* -> 0                                   */
+    print(y);           /* y must still be 3                      */
+    return 0;
+}
+int main() {
+    check(5, 3);
+    print(either(0, 9));    /* 1 */
+    print(both(4, 0));      /* 0 */
+    print(!both(0, 0));     /* 1 */
+    if (both(2, 2) && !either(0, 0)) { print(7); } else { print(8); }
+    return 0;
+}

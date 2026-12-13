@@ -1,0 +1,8 @@
+/* EXPECT: SEMANTIC ERROR - break inside an if that is NOT inside a loop.
+ *         The break inside the if-inside-while is fine. */
+int main() {
+    int x; x = 0;
+    while (x < 10) { if (x > 5) { break; } x = x + 1; }
+    if (x > 0) { break; }
+    return 0;
+}

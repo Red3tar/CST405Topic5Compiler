@@ -1,0 +1,13 @@
+/* EXPECT: PASS with WARNINGS - constant conditions mean dead branches.
+ *   line 8:  if (1)           always TRUE
+ *   line 9:  if (0 && x)      always FALSE (short circuit) + constant operand
+ *   line 10: if (x || 1)      always TRUE + constant operand
+ *   line 11: if (!(3 > 2))    always FALSE */
+int main() {
+    int x; x = 4;
+    if (1) { print(1); } else { print(2); }
+    if (0 && x) { print(3); }
+    if (x || 1) { print(4); }
+    if (!(3 > 2)) { print(5); }
+    return 0;
+}

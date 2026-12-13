@@ -1,0 +1,10 @@
+/* EXPECT: PASS, no warnings - else-if chain, nested if, logical ops,
+ *         block-scoped variable inside a branch. */
+int main() {
+    int g; g = 85;
+    if (g >= 90) { print(4); }
+    else if (g >= 80 && g < 90) { int bonus; bonus = 1; print(3 + bonus); }
+    else if (!(g < 70) || g == 0) { print(2); }
+    else { print(0); }
+    return 0;
+}
